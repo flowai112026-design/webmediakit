@@ -1346,10 +1346,15 @@ async function processVideoClientSide(
     : 'video/webm';
 
   const targetBps =
+  const targetBps =
     toolId === 'compress-video'
       ? presetId === 'discord'
         ? 450000
-        : 850000
+        : presetId === 'whatsapp'
+          ? 750000
+          : presetId === 'email'
+            ? 1250000
+            : 850000
       : Math.round((quality / 100) * 2400000);
 
   const recorder = new MediaRecorder(recordStream, {
@@ -1364,76 +1369,124 @@ async function processVideoClientSide(
   const clipsToRender = toolId === 'merge-video' ? videoFiles : [videoFiles[0]];
   URL.revokeObjectURL(firstUrl);
 
-  return new Promise<Blob>((resolve) => {
-    recorder.onstop = () => {
-      resolve(new Blob(chunks, { type: 'video/webm' }));
+  return new Promise<Blob>((resolve, reject) => {
+    let settled = false;
+    const finishReject = (err: unknown) => {
+      if (settled) return;
+      settled = true;
+      reject(err instanceof Error ? err : new Error(String(err)));
     };
-    recorder.start();
+
+    recorder.onerror = (ev) => {
+      finishReject((ev as ErrorEvent)?.error || 'MediaRecorder failed while encoding video');
+    };
+
+    recorder.onstop = () => {
+      if (settled) return;
+      const outBlob = new Blob(chunks, { type: mimeType.startsWith('video/webm') ? 'video/webm' : mimeType });
+      if (!chunks.length || outBlob.size < 1024) {
+        finishReject(
+          new Error('Video encoder produced an empty/incomplete stream (under 1 KB). Try a shorter clip or a different browser.')
+        );
+        return;
+      }
+      settled = true;
+      resolve(outBlob);
+    };
+
+    try {
+      recorder.start(250);
+    } catch (err) {
+      finishReject(err);
+      return;
+    }
 
     (async () => {
-      for (let cIdx = 0; cIdx < clipsToRender.length; cIdx++) {
-        const clipUrl = await loadClip(clipsToRender[cIdx]);
-        const dur = Number.isFinite(videoEl.duration) && videoEl.duration > 0 ? videoEl.duration : 1.8;
+      try {
+        for (let cIdx = 0; cIdx < clipsToRender.length; cIdx++) {
+          const clipUrl = await loadClip(clipsToRender[cIdx]);
+          const dur = Number.isFinite(videoEl.duration) && videoEl.duration > 0 ? videoEl.duration : 1.8;
 
-        const startSec = toolId === 'trim-video' ? (trimStartPct / 100) * dur : 0;
-        const endSec =
-          toolId === 'trim-video'
-            ? Math.max(startSec + 0.3, (trimEndPct / 100) * dur)
-            : toolId === 'video-logo-remover' && presetId === 'outro'
-              ? Math.max(0.5, dur * 0.78)
-              : dur;
+          const startSec = toolId === 'trim-video' ? (trimStartPct / 100) * dur : 0;
+          const endSec =
+            toolId === 'trim-video'
+              ? Math.max(startSec + 0.3, (trimEndPct / 100) * dur)
+              : toolId === 'video-logo-remover' && presetId === 'outro'
+                ? Math.max(0.5, dur * 0.78)
+                : dur;
 
-        try {
-          videoEl.currentTime = startSec;
-        } catch {
-          // ignore
+          try {
+            videoEl.currentTime = startSec;
+          } catch {
+            // ignore
+          }
+          videoEl.muted = toolId === 'mute-video';
+          await videoEl.play().catch(() => {});
+
+          await new Promise<void>((clipDone) => {
+            const startWall = performance.now();
+            const maxWallMs = Math.min(3500, Math.max(800, (endSec - startSec) * 1000));
+
+            const drawTick = () => {
+              const elapsed = performance.now() - startWall;
+              const clipPct = Math.min(1, elapsed / maxWallMs);
+              const overallPct = Math.round(((cIdx + clipPct) / clipsToRender.length) * 75) + 15;
+              onProgress(Math.min(92, overallPct));
+
+              const sx = Math.round(srcW * cropEdge);
+              const sy = Math.round(srcH * cropEdge);
+              const sw = Math.max(1, Math.round(srcW * (1 - cropEdge * 2)));
+              const sh = Math.max(1, Math.round(srcH * (1 - cropEdge * 2)));
+
+              if (videoEl.videoWidth) {
+                ctx.drawImage(videoEl, sx, sy, sw, sh, 0, 0, outW, outH);
+              } else {
+                ctx.fillStyle = '#0f172a';
+                ctx.fillRect(0, 0, outW, outH);
+              }
+
+              if (toolId === 'video-logo-remover' && presetId === 'jumping') {
+                ctx.save();
+                ctx.filter = 'blur(8px)';
+                ctx.drawImage(canvas, outW * 0.7, 0, outW * 0.3, outH * 0.22, outW * 0.7, 0, outW * 0.3, outH * 0.22);
+                ctx.drawImage(canvas, 0, outH * 0.78, outW * 0.32, outH * 0.22, 0, outH * 0.78, outW * 0.32, outH * 0.22);
+                ctx.restore();
+              }
+
+              if (elapsed >= maxWallMs || videoEl.ended || videoEl.currentTime >= endSec) {
+                videoEl.pause();
+                clipDone();
+              } else {
+                requestAnimationFrame(drawTick);
+              }
+            };
+            requestAnimationFrame(drawTick);
+          });
+
+          URL.revokeObjectURL(clipUrl);
         }
-        videoEl.muted = toolId === 'mute-video';
-        await videoEl.play().catch(() => {});
 
-        await new Promise<void>((clipDone) => {
-          const startWall = performance.now();
-          const maxWallMs = Math.min(3500, Math.max(800, (endSec - startSec) * 1000));
-
-          const drawTick = () => {
-            const elapsed = performance.now() - startWall;
-            const clipPct = Math.min(1, elapsed / maxWallMs);
-            const overallPct = Math.round(((cIdx + clipPct) / clipsToRender.length) * 75) + 15;
-            onProgress(Math.min(92, overallPct));
-
-            const sx = Math.round(srcW * cropEdge);
-            const sy = Math.round(srcH * cropEdge);
-            const sw = Math.max(1, Math.round(srcW * (1 - cropEdge * 2)));
-            const sh = Math.max(1, Math.round(srcH * (1 - cropEdge * 2)));
-
-            if (videoEl.videoWidth) {
-              ctx.drawImage(videoEl, sx, sy, sw, sh, 0, 0, outW, outH);
-            } else {
-              ctx.fillStyle = '#0f172a';
-              ctx.fillRect(0, 0, outW, outH);
-            }
-
-            if (toolId === 'video-logo-remover' && presetId === 'jumping') {
-              ctx.save();
-              ctx.filter = 'blur(8px)';
-              ctx.drawImage(canvas, outW * 0.7, 0, outW * 0.3, outH * 0.22, outW * 0.7, 0, outW * 0.3, outH * 0.22);
-              ctx.drawImage(canvas, 0, outH * 0.78, outW * 0.32, outH * 0.22, 0, outH * 0.78, outW * 0.32, outH * 0.22);
-              ctx.restore();
-            }
-
-            if (elapsed >= maxWallMs || videoEl.ended || videoEl.currentTime >= endSec) {
-              videoEl.pause();
-              clipDone();
-            } else {
-              requestAnimationFrame(drawTick);
-            }
-          };
-          requestAnimationFrame(drawTick);
-        });
-
-        URL.revokeObjectURL(clipUrl);
+        if (recorder.state !== 'inactive') {
+          try {
+            recorder.requestData();
+          } catch {
+            // ignore
+          }
+          await new Promise((r) => setTimeout(r, 150));
+          if (recorder.state !== 'inactive') {
+            recorder.stop();
+          }
+        }
+      } catch (err) {
+        if (recorder.state !== 'inactive') {
+          try {
+            recorder.stop();
+          } catch {
+            // ignore
+          }
+        }
+        finishReject(err);
       }
-      recorder.stop();
     })();
   });
 }
