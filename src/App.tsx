@@ -1328,38 +1328,20 @@ async function processVideoClientSide(
 
   const canvasStream = canvas.captureStream(24);
   let recordStream: MediaStream = canvasStream;
-  if (toolId !== 'mute-video' && typeof videoEl.captureStream === 'function') {
-    try {
-      const vidStream = videoEl.captureStream();
-      const audioTracks = vidStream.getAudioTracks();
-      if (audioTracks.length > 0) {
-        recordStream = new MediaStream([...canvasStream.getVideoTracks(), ...audioTracks]);
-      }
-    } catch {
-      // Fallback to video-only stream
-    }
-  }
-
   const mimeType =
-    typeof MediaRecorder !== 'undefined' && MediaRecorder.isTypeSupported('video/webm;codecs=vp8,opus')
-      ? 'video/webm;codecs=vp8,opus'
-      : typeof MediaRecorder !== 'undefined' && MediaRecorder.isTypeSupported('video/webm;codecs=vp8')
-        ? 'video/webm;codecs=vp8'
-        : 'video/webm';
+    typeof MediaRecorder !== 'undefined' && MediaRecorder.isTypeSupported('video/webm;codecs=vp8')
+      ? 'video/webm;codecs=vp8'
+      : 'video/webm';
 
-  const presetTargetBytes =
-    presetId === 'discord'
-      ? 10 * 1024 * 1024
-      : presetId === 'whatsapp'
-        ? 16 * 1024 * 1024
-        : presetId === 'email'
-          ? Math.floor(24.99 * 1024 * 1024)
-          : 16 * 1024 * 1024;
-  const effectiveDurSec = Math.max(2, Math.min(30, Number.isFinite(videoEl.duration) && videoEl.duration > 0 ? videoEl.duration : 15));
-  const computedBps = Math.round(((presetTargetBytes * 8) / effectiveDurSec) * 0.85);
   const targetBps =
     toolId === 'compress-video'
-      ? Math.max(900000, Math.min(18000000, computedBps))
+      ? presetId === 'discord'
+        ? 1500000
+        : presetId === 'whatsapp'
+          ? 2500000
+          : presetId === 'email'
+            ? 4500000
+            : 2500000
       : Math.round((quality / 100) * 2400000);
 
   let recorder: MediaRecorder;
@@ -1369,7 +1351,11 @@ async function processVideoClientSide(
       videoBitsPerSecond: targetBps
     });
   } catch {
-    recorder = new MediaRecorder(canvasStream);
+    try {
+      recorder = new MediaRecorder(recordStream);
+    } catch {
+      recorder = new MediaRecorder(canvasStream);
+    }
   }
   const chunks: BlobPart[] = [];
   recorder.ondataavailable = (e: BlobEvent) => {
@@ -1446,7 +1432,7 @@ async function processVideoClientSide(
 
           await new Promise<void>((clipDone) => {
             const startWall = performance.now();
-            const maxWallMs = Math.min(30000, Math.max(1500, (endSec - startSec) * 1000));
+            const maxWallMs = Math.min(10000, Math.max(1500, (endSec - startSec) * 1000));
 
             const drawTick = () => {
               const elapsed = performance.now() - startWall;
@@ -4650,4 +4636,3 @@ export default function App() {
     </BrowserRouter>
   );
 }
-
