@@ -1429,7 +1429,7 @@ async function processVideoClientSide(
 
           await new Promise<void>((clipDone) => {
             const startWall = performance.now();
-            const maxWallMs = Math.min(3500, Math.max(800, (endSec - startSec) * 1000));
+            const maxWallMs = Math.min(15000, Math.max(1200, (endSec - startSec) * 1000));
 
             const drawTick = () => {
               const elapsed = performance.now() - startWall;
