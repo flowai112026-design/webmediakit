@@ -4449,7 +4449,7 @@ function AppShell() {
               </div>
             </Link>
             <p className="text-xs leading-relaxed">
-              100% client-side, zero-server-cost Video, Photo, and Audio studio. Every file executes locally in your browser.
+              100% client-side, no-upload Video, Photo, and Audio studio. Every file executes locally in your browser.
             </p>
             <button
               type="button"
@@ -4461,7 +4461,6 @@ function AppShell() {
               }`}
             >
               <Code2 className="w-3.5 h-3.5" />
-              Inspect _redirects, sitemap.xml &amp; ads.txt
             </button>
           </div>
 
