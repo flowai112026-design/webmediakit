@@ -413,7 +413,7 @@ const TOOLS: ToolItem[] = [
     ],
     chainNext: ['compress-video', 'trim-video', 'video-to-mp3'],
     specs: [
-      ['iPhone Camera Roll', 'MOV â†’ WebM/MP4', '1080p / 4K', 'Eliminates QuickTime codec incompatibility on Windows'],
+      ['iPhone Camera Roll', 'MOV → WebM/MP4', '1080p / 4K', 'Eliminates QuickTime codec incompatibility on Windows'],
       ['Web Embed', 'YUV420P Standard', '1080p 30fps', 'Guaranteed playback in Chrome, Edge, Firefox & Safari']
     ]
   },
@@ -604,7 +604,7 @@ const TOOLS: ToolItem[] = [
     ],
     chainNext: ['compress-image', 'remove-exif-data', 'images-to-pdf'],
     specs: [
-      ['Windows / Android Share', 'HEIC â†’ JPEG', '92% Quality', 'Opens natively in every photo viewer and web form'],
+      ['Windows / Android Share', 'HEIC → JPEG', '92% Quality', 'Opens natively in every photo viewer and web form'],
       ['Batch Camera Roll', 'Multi-File ZIP', 'Offline Ready', 'Zero cloud upload of private iPhone photos']
     ]
   },
@@ -643,8 +643,8 @@ const TOOLS: ToolItem[] = [
     ],
     chainNext: ['compress-image', 'resize-image'],
     specs: [
-      ['Legacy App Import', 'AVIF â†’ JPEG', '92% Quality', 'Fixes unsupported file errors in older editors'],
-      ['Lossless Graphic', 'AVIF â†’ PNG', '24-bit RGB', 'Zero generation loss when converting web assets']
+      ['Legacy App Import', 'AVIF → JPEG', '92% Quality', 'Fixes unsupported file errors in older editors'],
+      ['Lossless Graphic', 'AVIF → PNG', '24-bit RGB', 'Zero generation loss when converting web assets']
     ]
   },
   {
@@ -3159,7 +3159,7 @@ function ToolWorkspace({ tool, isDark, progress, setProgress }: ToolWorkspacePro
                             <div className={`text-xs font-bold truncate ${heading}`}>{item.name}</div>
                             <div className="text-[11px] font-mono flex flex-wrap items-center gap-2 mt-0.5">
                               <span>
-                                {formatBytes(item.originalSize)} â†’ <strong>{formatBytes(item.blob.size)}</strong>
+                                {formatBytes(item.originalSize)} → <strong>{formatBytes(item.blob.size)}</strong>
                               </span>
                               <span
                                 className={`px-2 py-0.5 rounded-full font-bold ${
@@ -4135,7 +4135,7 @@ function HomePage({
                       isDark ? meta.badgeDark : meta.badgeLight
                     }`}
                   >
-                    Filter {meta.label} Only â†’
+                    Filter {meta.label} Only →
                   </button>
                 </div>
 
