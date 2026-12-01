@@ -4444,17 +4444,6 @@ function AppShell() {
             <p className="text-xs leading-relaxed">
               100% client-side, no-upload Video, Photo, and Audio studio. Every file executes locally in your browser.
             </p>
-            <button
-              type="button"
-              onClick={() => setConfigModalOpen(true)}
-              className={`min-h-[38px] px-3.5 py-1.5 rounded-xl border text-xs font-mono font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
-                isDark
-                  ? 'bg-white/[0.04] border-white/15 text-cyan-300 hover:bg-white/10'
-                  : 'bg-[#e5e7eb] border-[#d1d5db] text-[#111827] hover:bg-[#d1d5db]/60'
-              }`}
-            >
-              <Code2 className="w-3.5 h-3.5" />
-            </button>
           </div>
 
           <div>
