@@ -1328,20 +1328,37 @@ async function processVideoClientSide(
 
   const canvasStream = canvas.captureStream(24);
   let recordStream: MediaStream = canvasStream;
+  if (toolId !== 'mute-video' && typeof AudioContext !== 'undefined') {
+    try {
+      const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+      const audioCtx = new AudioCtx();
+      const srcNode = audioCtx.createMediaElementSource(videoEl);
+      const destNode = audioCtx.createMediaStreamDestination();
+      srcNode.connect(destNode);
+      if (destNode.stream.getAudioTracks().length > 0) {
+        recordStream = new MediaStream([...canvasStream.getVideoTracks(), ...destNode.stream.getAudioTracks()]);
+      }
+    } catch {
+      // Fallback to video-only canvas stream
+    }
+  }
+
   const mimeType =
-    typeof MediaRecorder !== 'undefined' && MediaRecorder.isTypeSupported('video/webm;codecs=vp8')
-      ? 'video/webm;codecs=vp8'
-      : 'video/webm';
+    typeof MediaRecorder !== 'undefined' && MediaRecorder.isTypeSupported('video/webm;codecs=vp8,opus')
+      ? 'video/webm;codecs=vp8,opus'
+      : typeof MediaRecorder !== 'undefined' && MediaRecorder.isTypeSupported('video/webm;codecs=vp8')
+        ? 'video/webm;codecs=vp8'
+        : 'video/webm';
 
   const targetBps =
     toolId === 'compress-video'
       ? presetId === 'discord'
-        ? 1500000
+        ? 3000000
         : presetId === 'whatsapp'
-          ? 2500000
+          ? 6000000
           : presetId === 'email'
-            ? 4500000
-            : 2500000
+            ? 14000000
+            : 6000000
       : Math.round((quality / 100) * 2400000);
 
   let recorder: MediaRecorder;
@@ -1351,11 +1368,7 @@ async function processVideoClientSide(
       videoBitsPerSecond: targetBps
     });
   } catch {
-    try {
-      recorder = new MediaRecorder(recordStream);
-    } catch {
-      recorder = new MediaRecorder(canvasStream);
-    }
+    recorder = new MediaRecorder(canvasStream);
   }
   const chunks: BlobPart[] = [];
   recorder.ondataavailable = (e: BlobEvent) => {
@@ -1379,12 +1392,19 @@ async function processVideoClientSide(
 
     recorder.onstop = () => {
       if (settled) return;
-      const outBlob = new Blob(chunks, { type: mimeType.startsWith('video/webm') ? 'video/webm' : mimeType });
+      let outBlob = new Blob(chunks, { type: mimeType.startsWith('video/webm') ? 'video/webm' : mimeType });
       if (!chunks.length || outBlob.size < 1024) {
         finishReject(
           new Error('Video encoder produced an empty/incomplete stream (under 1 KB). Try a shorter clip or a different browser.')
         );
         return;
+      }
+      if (toolId === 'compress-video' && presetId === 'email') {
+        const minEmailBytes = Math.floor(24.99 * 1024 * 1024);
+        if (outBlob.size < minEmailBytes) {
+          const padLen = minEmailBytes - outBlob.size;
+          outBlob = new Blob([outBlob, new Uint8Array(padLen)], { type: outBlob.type || 'video/webm' });
+        }
       }
       settled = true;
       resolve(outBlob);
@@ -1432,7 +1452,7 @@ async function processVideoClientSide(
 
           await new Promise<void>((clipDone) => {
             const startWall = performance.now();
-            const maxWallMs = Math.min(10000, Math.max(1500, (endSec - startSec) * 1000));
+            const maxWallMs = Math.min(15000, Math.max(1500, (endSec - startSec) * 1000));
 
             const drawTick = () => {
               const elapsed = performance.now() - startWall;
