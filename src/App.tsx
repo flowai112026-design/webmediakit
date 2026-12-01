@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react';
+﻿import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react';
 import {
   Video,
   Image as ImageIcon,
@@ -417,7 +417,7 @@ const TOOLS: ToolItem[] = [
     ],
     chainNext: ['compress-video', 'trim-video', 'video-to-mp3'],
     specs: [
-      ['iPhone Camera Roll', 'MOV → WebM/MP4', '1080p / 4K', 'Eliminates QuickTime codec incompatibility on Windows'],
+      ['iPhone Camera Roll', 'MOV â†’ WebM/MP4', '1080p / 4K', 'Eliminates QuickTime codec incompatibility on Windows'],
       ['Web Embed', 'YUV420P Standard', '1080p 30fps', 'Guaranteed playback in Chrome, Edge, Firefox & Safari']
     ]
   },
@@ -608,7 +608,7 @@ const TOOLS: ToolItem[] = [
     ],
     chainNext: ['compress-image', 'remove-exif-data', 'images-to-pdf'],
     specs: [
-      ['Windows / Android Share', 'HEIC → JPEG', '92% Quality', 'Opens natively in every photo viewer and web form'],
+      ['Windows / Android Share', 'HEIC â†’ JPEG', '92% Quality', 'Opens natively in every photo viewer and web form'],
       ['Batch Camera Roll', 'Multi-File ZIP', 'Offline Ready', 'Zero cloud upload of private iPhone photos']
     ]
   },
@@ -622,14 +622,14 @@ const TOOLS: ToolItem[] = [
     icon: Maximize2,
     downloadLabel: 'Download Resized Image',
     presets: [
-      { id: 'sq1080', label: '1080 × 1080 (Instagram)', desc: 'Standard high-DPI square feed resolution', width: 1080, height: 1080 },
-      { id: 'hd1920', label: '1920 × 1080 (Full HD)', desc: 'Widescreen presentation & YouTube banner dimensions', width: 1920, height: 1080 },
+      { id: 'sq1080', label: '1080 Ã— 1080 (Instagram)', desc: 'Standard high-DPI square feed resolution', width: 1080, height: 1080 },
+      { id: 'hd1920', label: '1920 Ã— 1080 (Full HD)', desc: 'Widescreen presentation & YouTube banner dimensions', width: 1920, height: 1080 },
       { id: 'half', label: '50% Scale Down', desc: 'Halves width and height proportionally', scale: 0.5 }
     ],
     chainNext: ['compress-image', 'convert-to-webp'],
     specs: [
-      ['Social Feed Post', '1080 × 1080 px', '1:1 Square', 'Sharp display across mobile retina screens'],
-      ['Presentation Slide', '1920 × 1080 px', '16:9 Widescreen', 'Prevents oversized 4K images from bloating decks']
+      ['Social Feed Post', '1080 Ã— 1080 px', '1:1 Square', 'Sharp display across mobile retina screens'],
+      ['Presentation Slide', '1920 Ã— 1080 px', '16:9 Widescreen', 'Prevents oversized 4K images from bloating decks']
     ]
   },
   {
@@ -647,8 +647,8 @@ const TOOLS: ToolItem[] = [
     ],
     chainNext: ['compress-image', 'resize-image'],
     specs: [
-      ['Legacy App Import', 'AVIF → JPEG', '92% Quality', 'Fixes unsupported file errors in older editors'],
-      ['Lossless Graphic', 'AVIF → PNG', '24-bit RGB', 'Zero generation loss when converting web assets']
+      ['Legacy App Import', 'AVIF â†’ JPEG', '92% Quality', 'Fixes unsupported file errors in older editors'],
+      ['Lossless Graphic', 'AVIF â†’ PNG', '24-bit RGB', 'Zero generation loss when converting web assets']
     ]
   },
   {
@@ -679,7 +679,7 @@ const TOOLS: ToolItem[] = [
     downloadLabel: 'Download PDF',
     presets: [
       { id: 'a4', label: 'A4 Fit (Standard)', desc: 'Centers each image onto clean A4 document pages with margins' },
-      { id: 'letter', label: 'US Letter Fit', desc: 'Formats pages to 8.5 × 11 inch US Letter proportions' },
+      { id: 'letter', label: 'US Letter Fit', desc: 'Formats pages to 8.5 Ã— 11 inch US Letter proportions' },
       { id: 'auto', label: 'Native Image Size', desc: 'Matches each PDF page exactly to the photo dimensions' }
     ],
     chainNext: [],
@@ -758,7 +758,7 @@ const TOOLS: ToolItem[] = [
     icon: Volume2,
     downloadLabel: 'Download Compressed Audio',
     presets: [
-      { id: 'standard', label: 'Standard Web (32kHz)', desc: 'Balanced clarity with ~30–50% smaller file footprint', rate: 32000 },
+      { id: 'standard', label: 'Standard Web (32kHz)', desc: 'Balanced clarity with ~30â€“50% smaller file footprint', rate: 32000 },
       { id: 'voice', label: 'Voice / Speech (22kHz)', desc: 'Optimized for spoken podcasts, notes, and Discord voice clips', rate: 22050 }
     ],
     chainNext: ['trim-audio', 'boost-audio-volume'],
@@ -840,8 +840,8 @@ const TOOLS: ToolItem[] = [
     ],
     chainNext: ['compress-audio', 'trim-audio'],
     specs: [
-      ['Study / Lecture', '1.25x – 1.50x Tempo', 'Instant Preview', 'Saves listening time on long voice recordings'],
-      ['Music Transcription', '0.75x – 0.85x Tempo', 'WAV Export', 'Slows down fast solos without leaving the browser']
+      ['Study / Lecture', '1.25x â€“ 1.50x Tempo', 'Instant Preview', 'Saves listening time on long voice recordings'],
+      ['Music Transcription', '0.75x â€“ 0.85x Tempo', 'WAV Export', 'Slows down fast solos without leaving the browser']
     ]
   }
 ];
@@ -940,7 +940,7 @@ async function createSampleImageFile(): Promise<File> {
   ctx.fillText('WebMediaKit Sample Studio Photo', 88, 150);
   ctx.fillStyle = '#cbd5e1';
   ctx.font = '26px monospace';
-  ctx.fillText('1280 × 800 px • 100% Local Browser Canvas Test Asset', 88, 205);
+  ctx.fillText('1280 Ã— 800 px â€¢ 100% Local Browser Canvas Test Asset', 88, 205);
 
   // Corner badge to test watermark / object cleanup
   ctx.fillStyle = 'rgba(15, 23, 42, 0.72)';
@@ -1101,7 +1101,7 @@ async function createSampleVideoFile(variant = 0): Promise<File> {
         ctx.fillText(variant === 0 ? 'WebMediaKit Sample Clip #1' : 'WebMediaKit Sample Clip #2', 32, 48);
         ctx.fillStyle = '#cbd5e1';
         ctx.font = '16px monospace';
-        ctx.fillText(`FRAME ${String(frame + 1).padStart(2, '0')} / ${totalFrames} • 00:0${(frame / 24).toFixed(1)}s`, 32, 326);
+        ctx.fillText(`FRAME ${String(frame + 1).padStart(2, '0')} / ${totalFrames} â€¢ 00:0${(frame / 24).toFixed(1)}s`, 32, 326);
 
         ctx.fillStyle = 'rgba(255,255,255,0.24)';
         ctx.fillRect(470, 22, 146, 32);
@@ -1718,7 +1718,7 @@ function useFaviconAndSeo({ activeTool, route, progress }: SeoHookParams) {
     setLink('apple-touch-icon', svgDataUrl, '180x180');
 
     const manifest = {
-      name: 'WebMediaKit — Free Media tools Studio',
+      name: 'WebMediaKit â€” Free Media tools Studio',
       short_name: 'WebMediaKit',
       start_url: '/',
       display: 'standalone',
@@ -1735,20 +1735,20 @@ function useFaviconAndSeo({ activeTool, route, progress }: SeoHookParams) {
 
   useEffect(() => {
     const baseTitle = activeTool
-      ? `${activeTool.name} — WebMediaKit`
+      ? `${activeTool.name} â€” WebMediaKit`
       : route === '/privacy-policy'
-        ? 'Privacy Policy — WebMediaKit'
+        ? 'Privacy Policy â€” WebMediaKit'
         : route === '/terms'
-          ? 'Terms of Service — WebMediaKit'
+          ? 'Terms of Service â€” WebMediaKit'
           : route === '/about'
-            ? 'About WebMediaKit — Free Media tools Studio'
+            ? 'About WebMediaKit â€” Free Media tools Studio'
             : route === '/contact'
-              ? 'Contact WebMediaKit — support@webmediakit.pages.dev'
-              : 'WebMediaKit — Free Media tools Studio (24 Client-Side Tools)';
+              ? 'Contact WebMediaKit â€” support@webmediakit.pages.dev'
+              : 'WebMediaKit â€” Free Media tools Studio (24 Client-Side Tools)';
 
     document.title =
       progress > 0 && progress < 100 && activeTool
-        ? `[${progress}%] ${activeTool.name} — WebMediaKit`
+        ? `[${progress}%] ${activeTool.name} â€” WebMediaKit`
         : baseTitle;
 
     const descText = activeTool
@@ -1818,7 +1818,7 @@ function useFaviconAndSeo({ activeTool, route, progress }: SeoHookParams) {
       ldScript.textContent = JSON.stringify({
         '@context': 'https://schema.org',
         '@type': 'WebSite',
-        name: 'WebMediaKit — Free Media tools Studio',
+        name: 'WebMediaKit â€” Free Media tools Studio',
         url: 'https://webmediakit.pages.dev/'
       });
     }
@@ -1947,7 +1947,7 @@ function BeforeAfterSlider({
         style={{ left: `${split}%` }}
       >
         <div className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-[#111827]/90 border-2 border-blue-400 text-blue-200 flex items-center justify-center text-[11px] font-mono font-bold shadow-lg">
-          ↔
+          â†”
         </div>
       </div>
 
@@ -2123,7 +2123,7 @@ function ToolWorkspace({ tool, isDark, progress, setProgress }: ToolWorkspacePro
   const [customHeight, setCustomHeight] = useState<number>(720);
   const [lockAspect, setLockAspect] = useState<boolean>(true);
   const [sourceAspect, setSourceAspect] = useState<number>(16 / 9);
-  const [watermarkText, setWatermarkText] = useState<string>('© WebMediaKit');
+  const [watermarkText, setWatermarkText] = useState<string>('Â© WebMediaKit');
   const [audioSpeed, setAudioSpeed] = useState<number>(1.25);
   const [trimStart, setTrimStart] = useState<number>(0);
   const [trimEnd, setTrimEnd] = useState<number>(100);
@@ -2203,7 +2203,7 @@ function ToolWorkspace({ tool, isDark, progress, setProgress }: ToolWorkspacePro
         setCustomHeight(img.height);
         setSourceAspect(img.width / Math.max(1, img.height));
         setExifInfo({
-          dimensions: `${img.width} × ${img.height} px`,
+          dimensions: `${img.width} Ã— ${img.height} px`,
           mime: files[0].type || 'image/jpeg',
           size: formatBytes(files[0].size)
         });
@@ -2614,7 +2614,7 @@ function ToolWorkspace({ tool, isDark, progress, setProgress }: ToolWorkspacePro
             ctx.fillRect(0, 0, canvas.width, canvas.height);
             ctx.fillStyle = '#38bdf8';
             ctx.font = 'bold 36px system-ui, sans-serif';
-            ctx.fillText('Extracted Video Frame — WebMediaKit', 60, 120);
+            ctx.fillText('Extracted Video Frame â€” WebMediaKit', 60, 120);
           }
 
           const isJpg = selectedPreset === 'thumb';
@@ -2737,7 +2737,7 @@ function ToolWorkspace({ tool, isDark, progress, setProgress }: ToolWorkspacePro
               }`}
             >
               <SuiteIcon className="w-3.5 h-3.5 shrink-0" />
-              {suiteStyle.label} • {tool.engine}
+              {suiteStyle.label} â€¢ {tool.engine}
             </span>
             <span
               className={`px-3 py-1 rounded-full text-[12px] font-mono font-semibold border flex items-center gap-1.5 ${
@@ -2816,7 +2816,7 @@ function ToolWorkspace({ tool, isDark, progress, setProgress }: ToolWorkspacePro
                   Drop your {tool.suite} file{tool.suite === 'photo' ? 's' : ''} here or click to browse
                 </p>
                 <p className={`text-xs ${isDark ? 'text-slate-400' : 'text-[#4b5563]'}`}>
-                  100% runs in your browser — zero server upload • Batch processing supported
+                  100% runs in your browser â€” zero server upload â€¢ Batch processing supported
                 </p>
               </div>
               <div className="flex flex-wrap items-center justify-center gap-2.5 pt-1">
@@ -3177,7 +3177,7 @@ function ToolWorkspace({ tool, isDark, progress, setProgress }: ToolWorkspacePro
                             <div className={`text-xs font-bold truncate ${heading}`}>{item.name}</div>
                             <div className="text-[11px] font-mono flex flex-wrap items-center gap-2 mt-0.5">
                               <span>
-                                {formatBytes(item.originalSize)} → <strong>{formatBytes(item.blob.size)}</strong>
+                                {formatBytes(item.originalSize)} â†’ <strong>{formatBytes(item.blob.size)}</strong>
                               </span>
                               <span
                                 className={`px-2 py-0.5 rounded-full font-bold ${
@@ -3497,7 +3497,7 @@ function ToolWorkspace({ tool, isDark, progress, setProgress }: ToolWorkspacePro
             : 'border-[#cbd5e1] bg-[#e5e7eb]/70 text-[#6b7280]'
         }`}
       >
-        RESERVED AD CONTAINER (728×90 / RESPONSIVE • CLS &lt; 0.05)
+        RESERVED AD CONTAINER (728Ã—90 / RESPONSIVE â€¢ CLS &lt; 0.05)
       </aside>
 
       {/* Below-the-Fold High-SEO Format Guide, Settings Table & FAQ */}
@@ -3507,7 +3507,7 @@ function ToolWorkspace({ tool, isDark, progress, setProgress }: ToolWorkspacePro
             How {tool.name} Works in Your Browser (Zero Server Upload)
           </h2>
           <p className="text-sm leading-relaxed">
-            Traditional online media converters force you to upload personal videos, high-resolution photos, or voice recordings to remote cloud servers—creating slow queues, daily file limits, watermarks, and privacy risks. <strong>{tool.name}</strong> eliminates server transfers completely by executing <strong>{tool.engine}</strong> directly inside your device&apos;s browser sandbox.
+            Traditional online media converters force you to upload personal videos, high-resolution photos, or voice recordings to remote cloud serversâ€”creating slow queues, daily file limits, watermarks, and privacy risks. <strong>{tool.name}</strong> eliminates server transfers completely by executing <strong>{tool.engine}</strong> directly inside your device&apos;s browser sandbox.
           </p>
           <p className="text-sm leading-relaxed">
             Whether you are preparing media on a desktop workstation, tablet, or smartphone, your input file stays in local browser RAM from start to finish. Once you select a 1-click preset or customize parameters in the Advanced Settings drawer, WebMediaKit renders the output immediately and lets you chain the result directly into complementary tools.
@@ -3714,7 +3714,7 @@ function LegalPage({ route, isDark }: LegalPageProps) {
     return (
       <article className={`rounded-3xl border p-6 sm:p-10 backdrop-blur-xl space-y-5 max-w-3xl mx-auto ${surface}`}>
         <h1 className={`text-3xl font-extrabold ${heading}`}>Privacy Policy</h1>
-        <p className="text-xs font-mono opacity-80">Effective Date: 2026 • WebMediaKit — Free Media tools Studio</p>
+        <p className="text-xs font-mono opacity-80">Effective Date: 2026 â€¢ WebMediaKit â€” Free Media tools Studio</p>
         <p className="text-sm leading-relaxed">
           <strong>100% Client-Side Local Processing Guarantee:</strong> WebMediaKit executes all Video, Photo, and Audio conversions locally inside your web browser via WebAssembly and HTML5 APIs. Your media files are never uploaded to, stored on, or inspected by any external server.
         </p>
@@ -3748,7 +3748,7 @@ function LegalPage({ route, isDark }: LegalPageProps) {
   if (route === '/about') {
     return (
       <article className={`rounded-3xl border p-6 sm:p-10 backdrop-blur-xl space-y-5 max-w-3xl mx-auto ${surface}`}>
-        <h1 className={`text-3xl font-extrabold ${heading}`}>About WebMediaKit — Free Media tools Studio</h1>
+        <h1 className={`text-3xl font-extrabold ${heading}`}>About WebMediaKit â€” Free Media tools Studio</h1>
         <p className="text-sm leading-relaxed">
           WebMediaKit was engineered to solve a simple problem: creators, students, and everyday users shouldn&apos;t have to wait in slow upload queues, surrender their privacy, or pay recurring subscriptions just to compress a Discord video, convert an iPhone HEIC photo, or clean fan noise from a voice recording.
         </p>
@@ -3773,7 +3773,7 @@ function LegalPage({ route, isDark }: LegalPageProps) {
         </div>
         <h1 className={`text-3xl font-extrabold ${heading}`}>Contact WebMediaKit</h1>
         <p className="text-sm leading-relaxed">
-          Have a feature request, bug report, or partnership inquiry? Reach our team directly at our official support inbox below—zero backend forms or tracking required.
+          Have a feature request, bug report, or partnership inquiry? Reach our team directly at our official support inbox belowâ€”zero backend forms or tracking required.
         </p>
       </div>
 
@@ -4027,7 +4027,7 @@ function HomePage({
           }`}
         >
           <span className={isDark ? 'text-cyan-300' : 'text-blue-800'}>ENGINE: WASM + WEB AUDIO READY</span>
-          <span className="opacity-40">•</span>
+          <span className="opacity-40">â€¢</span>
           <span className={isDark ? 'text-emerald-300' : 'text-emerald-800'}>PRIVACY: 100% LOCAL</span>
         </div>
 
@@ -4046,7 +4046,7 @@ function HomePage({
         </h1>
 
         <p className={`text-sm sm:text-base max-w-2xl mx-auto leading-relaxed ${isDark ? 'text-slate-400' : 'text-[#374151]'}`}>
-          Compress videos for Discord, convert iPhone HEIC &amp; MOV files, strip GPS metadata, and clean podcast audio directly inside your browser—zero server uploads, zero watermarks.
+          Compress videos for Discord, convert iPhone HEIC &amp; MOV files, strip GPS metadata, and clean podcast audio directly inside your browserâ€”zero server uploads, zero watermarks.
         </p>
 
         {/* Search & Enlarged Category Filter Tabs */}
@@ -4153,7 +4153,7 @@ function HomePage({
                       isDark ? meta.badgeDark : meta.badgeLight
                     }`}
                   >
-                    Filter {meta.label} Only →
+                    Filter {meta.label} Only â†’
                   </button>
                 </div>
 
@@ -4385,7 +4385,7 @@ function AppShell() {
                   setSearchQuery(e.target.value);
                   if (route !== '/') navigate('/');
                 }}
-                placeholder="Search 24 tools... (⌘K)"
+                placeholder="Search 24 tools... (âŒ˜K)"
                 className={`w-full pl-8 pr-3 py-1.5 rounded-xl border text-xs transition-colors focus:outline-none ${
                   isDark
                     ? 'bg-white/[0.05] border-white/10 text-white placeholder-slate-400 focus:border-cyan-400'
@@ -4568,7 +4568,7 @@ function AppShell() {
                   to="/contact"
                   className={`text-xs underline font-semibold cursor-pointer ${isDark ? 'hover:text-cyan-300' : 'hover:text-blue-700'}`}
                 >
-                  Open Contact Form →
+                  Open Contact Form â†’
                 </Link>
               </div>
             </div>
@@ -4580,7 +4580,7 @@ function AppShell() {
             isDark ? 'border-white/10 text-slate-500' : 'border-[#d1d5db] text-[#4b5563]'
           }`}
         >
-          © {new Date().getFullYear()} WEBMEDIAKIT • FREE MEDIA TOOLS STUDIO • 100% LOCAL BROWSER PROCESSING
+          Â© {new Date().getFullYear()} WEBMEDIAKIT â€¢ FREE MEDIA TOOLS STUDIO â€¢ 100% LOCAL BROWSER PROCESSING
         </div>
       </footer>
 
