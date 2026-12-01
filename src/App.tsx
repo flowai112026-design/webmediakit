@@ -27,7 +27,6 @@ import {
   Music,
   FastForward,
   Wand2,
-  Code2,
   X,
   ChevronDown,
   ChevronUp,
@@ -213,6 +212,10 @@ function Link({ to, children, className = '', onClick, 'aria-label': ariaLabel }
   const { isMemory, navigate } = React.useContext(RouterContext);
 
   const handleActivate = (e: React.MouseEvent<HTMLElement>) => {
+    e.preventDefault();
+    onClick?.(e);
+    navigate(to);
+  };
   // Inside preview iframes, render an accessible button role="link" so host <base target="_blank"> never opens a blank tab
   if (isMemory) {
     return (
@@ -4561,7 +4564,7 @@ function AppShell() {
             isDark ? 'border-white/10 text-slate-500' : 'border-[#d1d5db] text-[#4b5563]'
           }`}
         >
-          Â© {new Date().getFullYear()} WEBMEDIAKIT â€¢ FREE MEDIA TOOLS STUDIO â€¢ 100% LOCAL BROWSER PROCESSING
+          © {new Date().getFullYear()} WEBMEDIAKIT • FREE MEDIA TOOLS STUDIO • 100% LOCAL BROWSER PROCESSING
         </div>
       </footer>
 
