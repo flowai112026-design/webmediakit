@@ -1713,20 +1713,6 @@ function useFaviconAndSeo({ activeTool, route, progress }: SeoHookParams) {
     setLink('icon', svgDataUrl, '16x16', 'image/png');
     setLink('apple-touch-icon', svgDataUrl, '180x180');
 
-    const manifest = {
-      name: 'WebMediaKit â€” Free Media tools Studio',
-      short_name: 'WebMediaKit',
-      start_url: '/',
-      display: 'standalone',
-      background_color: '#e5e7eb',
-      theme_color: '#1d4ed8',
-      icons: [{ src: svgDataUrl, sizes: '192x192', type: 'image/svg+xml' }]
-    };
-    const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
-    const manifestUrl = URL.createObjectURL(manifestBlob);
-    setLink('manifest', manifestUrl);
-
-    return () => URL.revokeObjectURL(manifestUrl);
   }, []);
 
   useEffect(() => {
