@@ -1274,7 +1274,7 @@ async function processVideoClientSide(
   let scale = 1.0;
   let cropEdge = 0;
   if (toolId === 'compress-video') {
-    scale = presetId === 'discord' ? 0.65 : presetId === 'whatsapp' ? 0.78 : 0.9;
+    scale = 0.85;
   } else if (toolId === 'video-logo-remover' && presetId === 'crop') {
     cropEdge = 0.06;
   }
@@ -1352,13 +1352,7 @@ async function processVideoClientSide(
 
   const targetBps =
     toolId === 'compress-video'
-      ? presetId === 'discord'
-        ? 3000000
-        : presetId === 'whatsapp'
-          ? 6000000
-          : presetId === 'email'
-            ? 14000000
-            : 6000000
+      ? Math.round(0.75 * 2400000)
       : Math.round((quality / 100) * 2400000);
 
   let recorder: MediaRecorder;
@@ -1399,7 +1393,6 @@ async function processVideoClientSide(
         );
         return;
       }
-}
       settled = true;
       resolve(outBlob);
     };
