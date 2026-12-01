@@ -213,13 +213,6 @@ function Link({ to, children, className = '', onClick, 'aria-label': ariaLabel }
   const { isMemory, navigate } = React.useContext(RouterContext);
 
   const handleActivate = (e: React.MouseEvent<HTMLElement>) => {
-    if (onClick) onClick(e);
-    if (!e.defaultPrevented) {
-      e.preventDefault();
-      navigate(to);
-    }
-  };
-
   // Inside preview iframes, render an accessible button role="link" so host <base target="_blank"> never opens a blank tab
   if (isMemory) {
     return (
