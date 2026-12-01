@@ -1329,22 +1329,10 @@ async function processVideoClientSide(
   const canvasStream = canvas.captureStream(24);
   let recordStream: MediaStream = canvasStream;
 
-  if (toolId !== 'mute-video' && typeof videoEl.captureStream === 'function') {
-    try {
-      const vidStream = videoEl.captureStream();
-      const audioTracks = vidStream.getAudioTracks();
-      if (audioTracks.length > 0) {
-        recordStream = new MediaStream([...canvasStream.getVideoTracks(), ...audioTracks]);
-      }
-    } catch {
-      // Fallback to video-only stream
-    }
-  }
-
-  const mimeType = MediaRecorder.isTypeSupported('video/webm;codecs=vp8')
-    ? 'video/webm;codecs=vp8'
-    : 'video/webm';
-
+  const mimeType =
+    typeof MediaRecorder !== 'undefined' && MediaRecorder.isTypeSupported('video/webm;codecs=vp8')
+      ? 'video/webm;codecs=vp8'
+      : 'video/webm';
 
   const targetBps =
     toolId === 'compress-video'
@@ -1357,10 +1345,15 @@ async function processVideoClientSide(
             : 850000
       : Math.round((quality / 100) * 2400000);
 
-  const recorder = new MediaRecorder(recordStream, {
-    mimeType,
-    videoBitsPerSecond: targetBps
-  });
+  let recorder: MediaRecorder;
+  try {
+    recorder = new MediaRecorder(recordStream, {
+      mimeType,
+      videoBitsPerSecond: targetBps
+    });
+  } catch {
+    recorder = new MediaRecorder(canvasStream);
+  }
   const chunks: BlobPart[] = [];
   recorder.ondataavailable = (e: BlobEvent) => {
     if (e.data && e.data.size > 0) chunks.push(e.data);
@@ -1415,13 +1408,24 @@ async function processVideoClientSide(
                 ? Math.max(0.5, dur * 0.78)
                 : dur;
 
+          if (videoEl.readyState < 2) {
+            await new Promise<void>((r) => {
+              const timer = setTimeout(r, 1200);
+              videoEl.addEventListener('loadeddata', () => { clearTimeout(timer); r(); }, { once: true });
+            });
+          }
           try {
-            videoEl.currentTime = startSec;
+            videoEl.currentTime = Math.min(startSec, Math.max(0, (videoEl.duration || 1) - 0.1));
           } catch {
             // ignore
           }
-          videoEl.muted = toolId === 'mute-video';
+          videoEl.muted = true;
           await videoEl.play().catch(() => {});
+          ctx.fillStyle = '#0f172a';
+          ctx.fillRect(0, 0, outW, outH);
+          if (videoEl.videoWidth) {
+            try { ctx.drawImage(videoEl, 0, 0, outW, outH); } catch {}
+          }
 
           await new Promise<void>((clipDone) => {
             const startWall = performance.now();
