@@ -1345,7 +1345,7 @@ async function processVideoClientSide(
     ? 'video/webm;codecs=vp8'
     : 'video/webm';
 
-  const targetBps =
+
   const targetBps =
     toolId === 'compress-video'
       ? presetId === 'discord'
@@ -1473,9 +1473,9 @@ async function processVideoClientSide(
             // ignore
           }
           await new Promise((r) => setTimeout(r, 150));
-          if (recorder.state !== 'inactive') {
-            recorder.stop();
-          }
+          recorder.stop();
+
+
         }
       } catch (err) {
         if (recorder.state !== 'inactive') {
