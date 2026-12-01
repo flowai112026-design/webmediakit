@@ -4552,7 +4552,7 @@ function AppShell() {
                   to="/contact"
                   className={`text-xs underline font-semibold cursor-pointer ${isDark ? 'hover:text-cyan-300' : 'hover:text-blue-700'}`}
                 >
-                  Open Contact Form â†’
+                  Open Contact Form →
                 </Link>
               </div>
             </div>
