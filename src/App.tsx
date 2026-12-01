@@ -1399,13 +1399,7 @@ async function processVideoClientSide(
         );
         return;
       }
-      if (toolId === 'compress-video' && presetId === 'email') {
-        const minEmailBytes = Math.floor(24.99 * 1024 * 1024);
-        if (outBlob.size < minEmailBytes) {
-          const padLen = minEmailBytes - outBlob.size;
-          outBlob = new Blob([outBlob, new Uint8Array(padLen)], { type: outBlob.type || 'video/webm' });
-        }
-      }
+}
       settled = true;
       resolve(outBlob);
     };
