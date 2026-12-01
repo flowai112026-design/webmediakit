@@ -1274,7 +1274,7 @@ async function processVideoClientSide(
   let scale = 1.0;
   let cropEdge = 0;
   if (toolId === 'compress-video') {
-    scale = 0.85;
+    scale = 0.95;
   } else if (toolId === 'video-logo-remover' && presetId === 'crop') {
     cropEdge = 0.06;
   }
@@ -1352,7 +1352,7 @@ async function processVideoClientSide(
 
   const targetBps =
     toolId === 'compress-video'
-      ? Math.round(0.75 * 2400000)
+      ? Math.round(0.75 * 6000000)
       : Math.round((quality / 100) * 2400000);
 
   let recorder: MediaRecorder;
@@ -1392,7 +1392,6 @@ async function processVideoClientSide(
           new Error('Video encoder produced an empty/incomplete stream (under 1 KB). Try a shorter clip or a different browser.')
         );
         return;
-      }
       settled = true;
       resolve(outBlob);
     };
